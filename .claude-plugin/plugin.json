@@ -1,0 +1,20 @@
+{
+  "name": "gatekeeper-lite",
+  "description": "Model routing and credential-safety rules for Claude. Sends research to Opus, building to Sonnet and quick questions to Haiku, and keeps server IPs, database endpoints, domains and keys out of everything Claude writes by using placeholders like {{SERVER_IP}}.",
+  "version": "1.0.0",
+  "author": {
+    "name": "loverobusta"
+  },
+  "homepage": "https://github.com/loverobusta/gatekeeper-lite",
+  "repository": "https://github.com/loverobusta/gatekeeper-lite",
+  "license": "MIT",
+  "keywords": [
+    "model-routing",
+    "opus",
+    "sonnet",
+    "haiku",
+    "secrets",
+    "credentials",
+    "security"
+  ]
+}
