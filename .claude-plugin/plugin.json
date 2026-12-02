@@ -7,6 +7,9 @@
   },
   "homepage": "https://github.com/loverobusta/gatekeeper-lite",
   "repository": "https://github.com/loverobusta/gatekeeper-lite",
+  "documentationUrl": "https://github.com/loverobusta/gatekeeper-lite#readme",
+  "supportUrl": "https://github.com/loverobusta/gatekeeper-lite/issues",
+  "privacyPolicyUrl": "https://github.com/loverobusta/gatekeeper-lite#what-gatekeeper-lite-reads-stores-and-sends",
   "license": "MIT",
   "keywords": [
     "model-routing",
