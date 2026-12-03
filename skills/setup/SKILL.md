@@ -37,12 +37,13 @@ Write `.gatekeeper/config.json`, creating the `.gatekeeper/` folder if needed. *
 
 Use lowercase values. `mode` is `auto`, `suggest` or `off`.
 
-## 4. Confirm in three short lines
+## 4. Confirm in four short lines
 
 ```
 Gatekeeper Lite is on for this project.
 Models: research <X> · build <Y> · quick <Z> (<mode>). Run /gatekeeper-lite:setup again to change.
-Credentials: I'll keep IPs, database endpoints, domains and keys out of everything I write and use placeholders like {{SERVER_IP}} instead.
+Credentials: I'll keep IPs, database endpoints, domains, AWS IDs and keys out of everything I write and use placeholders like {{SERVER_IP}} instead.
+Check it any time with /gatekeeper-lite:status · Recommended: /gatekeeper-lite:harden so Claude Code itself can't read your .env and key files.
 ```
 
 Then stop and wait for the user's next request.

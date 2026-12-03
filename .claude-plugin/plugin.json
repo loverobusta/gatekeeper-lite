@@ -1,7 +1,7 @@
 {
   "name": "gatekeeper-lite",
-  "description": "Model routing and credential-safety rules for Claude. Sends research to Opus, building to Sonnet and quick questions to Haiku, and keeps server IPs, database endpoints, domains and keys out of everything Claude writes by using placeholders like {{SERVER_IP}}.",
-  "version": "1.0.0",
+  "description": "Model routing and credential-safety rules for Claude. Sends research to Opus, building to Sonnet and quick questions to Haiku, and keeps server IPs, database endpoints, domains, AWS account IDs and keys out of everything Claude writes by using placeholders like {{SERVER_IP}}. Supports an organisation rules file and Claude Code deny rules for secret files.",
+  "version": "1.1.0",
   "author": {
     "name": "loverobusta"
   },
@@ -18,6 +18,7 @@
     "haiku",
     "secrets",
     "credentials",
-    "security"
+    "security",
+    "aws"
   ]
 }
