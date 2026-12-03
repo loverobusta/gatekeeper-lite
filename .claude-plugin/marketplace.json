@@ -1,6 +1,6 @@
 {
   "name": "loverobusta-gatekeeper-lite",
-  "description": "Gatekeeper Lite: model routing and credential-safety rules for Claude",
+  "description": "Gatekeeper Lite: credential-safety rules for Claude",
   "owner": {
     "name": "loverobusta"
   },
@@ -8,7 +8,7 @@
     {
       "name": "gatekeeper-lite",
       "source": "./",
-      "description": "Model routing (Opus research, Sonnet build, Haiku quick) and credential-safety rules that keep IPs, endpoints, domains and keys behind placeholders."
+      "description": "Credential-safety rules that keep IPs, database endpoints, domains, AWS IDs and keys behind placeholders like {{SERVER_IP}}."
     }
   ]
 }

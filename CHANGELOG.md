@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (2026-12-03)
+
+- **Model routing removed**, to match full Gatekeeper. Gatekeeper Lite is now credential-safety rules only. The `model-routing` skill and the `researcher`, `builder` and `quick` agents are gone; a `models` entry left in `.gatekeeper/config.json` is ignored.
+- `/gatekeeper-lite:setup` now switches the rules on for the project and makes sure `.env` files are git-ignored, instead of asking about models.
+- `/gatekeeper-lite:status` and `/gatekeeper-lite:disable` no longer mention models.
+
 ## 1.1.0 (2026-12-03)
 
 Brings the rules from full Gatekeeper 2.4 into Lite.

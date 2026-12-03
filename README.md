@@ -1,11 +1,8 @@
-# Gatekeeper Lite: model routing and credential-safety rules for Claude
+# Gatekeeper Lite: credential-safety rules for Claude
 
-Gatekeeper Lite does two things in every project, and stays silent until they're needed:
+Gatekeeper Lite keeps server IPs, private IPs, RDS and other database endpoints, API endpoints, domain names, AWS account IDs, passwords and API keys out of everything Claude writes: code, docs, commits, configs and replies. Claude refers to them by placeholders like `{{SERVER_IP}}` or by environment-variable names instead. It stays silent until credentials come up.
 
-- **Model routing.** Each kind of work goes to the right model: research and heavy thinking to **Opus**, building to **Sonnet**, quick questions to **Haiku**. You choose once per project.
-- **Credential-safety rules.** Claude keeps server IPs, private IPs, RDS and other database endpoints, API endpoints, domain names, passwords and API keys out of everything it writes: code, docs, commits, configs and replies. It refers to them by placeholders like `{{SERVER_IP}}` or by environment-variable names instead.
-
-It is made only of instructions (skills and helper agents). It runs no programs, installs nothing, and makes no network requests.
+It is made only of instructions (skills). It runs no programs, installs nothing, and makes no network requests.
 
 ## Get started
 
@@ -15,32 +12,17 @@ Add the plugin from the Claude directory, or in Claude Code run:
 /plugin install gatekeeper-lite --marketplace loverobusta/gatekeeper-lite
 ```
 
-Then run:
+The rules work straight away. To switch them on explicitly for a project and check that `.env` files are git-ignored, run:
 
 ```
 /gatekeeper-lite:setup
 ```
 
-Claude immediately asks four quick questions with selectable answers:
+Then, recommended:
 
-| Question | Recommended |
-|---|---|
-| Model for research and heavy tasks | Opus |
-| Model for building (code, commands, tests) | Sonnet |
-| Model for quick questions | Haiku |
-| Mode | **Auto**: each task goes to a helper on that model · **Suggest**: Claude recommends a `/model` switch · **Off** |
-
-Your answers are saved in `.gatekeeper/config.json` in your project. Run the command again any time to change them.
-
-## Model routing
-
-| Kind of work | Examples | Default |
-|---|---|---|
-| Research / heavy | comparing services, architecture, schema design, hard bugs, long docs | Opus |
-| Execute / build | coding a defined task, running tests, wiring the database | Sonnet |
-| Quick question | "what's a junction table?", "where is login handled?" | Haiku |
-
-In **Auto** mode, Claude hands each task to one of three helpers on your chosen model: `researcher`, `builder` or `quick`. Your main session doesn't need to switch models. In **Suggest** mode, everything stays in your session and Claude recommends `/model opus` or `/model sonnet` when a big task doesn't fit the current model.
+```
+/gatekeeper-lite:harden
+```
 
 ## Credential-safety rules
 
@@ -89,12 +71,10 @@ Kinds: `domain`, `host`, `rds`, `redis`, `alb`, `endpoint`, `ip`, `aws_account`,
 ### Turn the rules off or on, and check them
 
 ```
-/gatekeeper-lite:status      ← on or off, categories, models
+/gatekeeper-lite:status      ← on or off, and what's protected
 /gatekeeper-lite:disable     ← credential rules off for this project
 /gatekeeper-lite:enable      ← back on
 ```
-
-Model routing isn't affected.
 
 ### Stronger protection: `/gatekeeper-lite:harden`
 
@@ -104,7 +84,7 @@ The rules ask Claude not to open secret files. `/gatekeeper-lite:harden` makes C
 
 - **Runs:** nothing. There are no hooks, scripts or MCP servers, only Markdown instructions for Claude.
 - **Sends:** nothing. It makes no network requests and has no telemetry.
-- **Stores:** your choices, in your project only: `.gatekeeper/config.json` (models, mode, categories), `.gatekeeper/guard-allow.txt` (values you said aren't secret) and `.gatekeeper/guard-watch.txt` (domains always treated as secret). `/gatekeeper-lite:harden` adds deny rules to `.claude/settings.json` or `.claude/settings.local.json` after you confirm. Claude writes these files only when you run a command or ask it to; on ordinary tasks Gatekeeper Lite stays silent and creates nothing.
+- **Stores:** your choices, in your project only: `.gatekeeper/config.json` (on/off and categories), `.gatekeeper/guard-allow.txt` (values you said aren't secret) and `.gatekeeper/guard-watch.txt` (domains always treated as secret). `/gatekeeper-lite:harden` adds deny rules to `.claude/settings.json` or `.claude/settings.local.json` after you confirm. Claude writes these files only when you run a command or ask it to; on ordinary tasks Gatekeeper Lite stays silent and creates nothing.
 - **Reads:** those files and your organisation rules file (`gatekeeper.rules`, if you add one), and your project's files as part of normal work. The rules tell Claude not to open `.env` files or private keys unless you ask.
 
 To remove it, uninstall the plugin, delete the project's `.gatekeeper/` folder, and remove any deny rules `harden` added.
